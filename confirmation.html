@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed — Strata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a href="index.html" class="logo">strata<span>.</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="confirmation" data-reveal>
+      <div class="confirmation__icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5l5 5L20 7"/></svg>
+      </div>
+      <h1>Order confirmed</h1>
+      <p>Thanks for shopping with Strata. A confirmation email is on its way to you.</p>
+      <div class="order-number" id="order-number">Order —</div>
+      <div id="order-details" style="text-align:left;max-width:420px;margin:0 auto 32px;"></div>
+      <div class="confirmation-actions">
+        <a href="shop.html" class="btn btn--accent btn--lg">Continue shopping</a>
+        <a href="orders.html" class="btn btn--outline btn--lg">View order history</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:1px solid #2a2c31;padding-top:24px;">
+      <span>© 2026 Strata Goods Co. All rights reserved.</span>
+      <div class="footer-payments"><span>VISA</span><span>MC</span><span>AMEX</span><span>PAYPAL</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const orderId = new URLSearchParams(window.location.search).get("order");
+  const orders = JSON.parse(localStorage.getItem("strata_orders_v1") || "[]");
+  const order = orders.find((o) => o.id === orderId);
+
+  if (order) {
+    document.getElementById("order-number").textContent = `Order ${order.id}`;
+    document.getElementById("order-details").innerHTML = `
+      <div class="summary-card">
+        ${order.items.map((i) => `
+          <div class="summary-row"><span>${i.qty} × ${i.name}${i.size ? ` (Size ${i.size})` : ""}</span><strong>${formatPrice(i.price * i.qty)}</strong></div>
+        `).join("")}
+        <div class="summary-row summary-row--total"><span>Total paid</span><span>${formatPrice(order.total)}</span></div>
+      </div>`;
+  } else {
+    document.getElementById("order-number").textContent = "No recent order found";
+    document.getElementById("order-details").innerHTML = "";
+  }
+</script>
+</body>
+</html>

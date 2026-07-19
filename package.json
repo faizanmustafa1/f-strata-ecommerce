@@ -1,0 +1,13 @@
+{
+  "name": "strata-ecommerce",
+  "version": "1.0.0",
+  "description": "Strata - a modern front-end e-commerce demo (HTML, CSS, JavaScript). Product listings, cart, product detail, checkout, and auth pages.",
+  "private": true,
+  "scripts": {
+    "dev": "live-server --port=5500 --open=index.html",
+    "start": "live-server --port=5500 --open=index.html"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

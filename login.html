@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — Strata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a href="index.html" class="logo">strata<span>.</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="auth-shell">
+    <div class="auth-card" data-reveal>
+      <div class="auth-card__head">
+        <h1>Welcome back</h1>
+        <p>Sign in to check out faster and track your orders.</p>
+      </div>
+
+      <div class="form-alert" id="form-alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="field" id="field-email">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="you@email.com" required>
+          <p class="field-error">Enter a valid email address.</p>
+        </div>
+        <div class="field" id="field-password">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+          <p class="field-error">Enter your password.</p>
+        </div>
+        <button type="submit" class="btn btn--accent btn--lg btn--block">Sign in</button>
+      </form>
+
+      <p class="auth-card__footer">Don't have an account? <a href="register.html">Create one</a></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:1px solid #2a2c31;padding-top:24px;">
+      <span>© 2026 Strata Goods Co. All rights reserved.</span>
+      <div class="footer-payments"><span>VISA</span><span>MC</span><span>AMEX</span><span>PAYPAL</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const form = document.getElementById("login-form");
+  const alertBox = document.getElementById("form-alert");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value);
+    const passwordValid = password.value.length > 0;
+
+    document.getElementById("field-email").classList.toggle("has-error", !emailValid);
+    document.getElementById("field-password").classList.toggle("has-error", !passwordValid);
+
+    if (!emailValid || !passwordValid) return;
+
+    const result = Auth.login({ email: email.value, password: password.value });
+    if (!result.ok) {
+      alertBox.textContent = result.error;
+      alertBox.classList.add("is-visible");
+      return;
+    }
+    alertBox.classList.remove("is-visible");
+    const next = new URLSearchParams(window.location.search).get("next");
+    window.location.href = next || "index.html";
+  });
+</script>
+</body>
+</html>

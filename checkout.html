@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Strata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a href="index.html" class="logo">strata<span>.</span></a>
+    <div style="margin-left:auto;">
+      <a href="cart.html" class="icon-btn cart-link" aria-label="View cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L4.5 2H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+        <span class="cart-badge" data-cart-count>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="page-banner" data-reveal>
+      <h1>Checkout</h1>
+    </div>
+    <div class="checkout-steps" data-reveal>
+      <span class="is-active">1. Shipping</span>
+      <span class="is-active">2. Payment</span>
+      <span>3. Confirmation</span>
+    </div>
+
+    <div id="checkout-body"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:1px solid #2a2c31;padding-top:24px;">
+      <span>© 2026 Strata Goods Co. All rights reserved.</span>
+      <div class="footer-payments"><span>VISA</span><span>MC</span><span>AMEX</span><span>PAYPAL</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>
